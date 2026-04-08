@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/context/AuthContext';
@@ -47,6 +47,36 @@ const LoginPage = () => {
           </div>
         </form>
         <p className="text-xs text-gray-400 mt-3">Use your ERP username and password.</p>
+
+        <div className="mt-5 border-t pt-4">
+          <div className="text-xs font-semibold text-gray-500">Local setup (no server)</div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Link
+              to="/entry"
+              className="text-xs font-semibold text-slate-700 underline underline-offset-2"
+            >
+              Entry
+            </Link>
+            <Link
+              to="/onboarding"
+              className="text-xs font-semibold text-slate-700 underline underline-offset-2"
+            >
+              Onboarding
+            </Link>
+            <Link
+              to="/create-project"
+              className="text-xs font-semibold text-slate-700 underline underline-offset-2"
+            >
+              Create Project
+            </Link>
+            <Link
+              to="/dashboard-login"
+              className="text-xs font-semibold text-slate-700 underline underline-offset-2"
+            >
+              Dashboard Login
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );

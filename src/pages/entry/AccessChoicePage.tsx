@@ -35,7 +35,7 @@ export default function AccessChoicePage({ hasCompany }: AccessChoicePageProps) 
                 : "No company session found. You can register first or continue to onboarding."}
             </p>
             <Link
-              to={hasCompany ? "/login" : "/onboarding"}
+              to={hasCompany ? "/dashboard-login" : "/onboarding"}
               className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-primary to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-soft hover:opacity-90"
             >
               {hasCompany ? "Go to Login" : "Continue to Onboarding"}

@@ -5,7 +5,7 @@ import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
 import * as L from "leaflet";
 import "leaflet-routing-machine";
 import { DayPicker } from "react-day-picker";
-import "react-day-picker/style.css";
+import "react-day-picker/dist/style.css";
 import {
   CalendarDays,
   Clock3,

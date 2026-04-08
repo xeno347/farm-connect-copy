@@ -25,6 +25,7 @@ import {
   Activity,
   CreditCard,
   ClipboardList,
+  Settings,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -237,75 +238,119 @@ const AppSidebar = ({ leadsComplete }: AppSidebarProps) => {
 
       {/* Navigation Links */}
       <nav className="flex-1 p-3 space-y-2 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-200">
-        
-        {/* Group 1: Farm Management */}
-        <NavGroup label="Farm Management" isSidebarCollapsed={isCollapsed}>
+
+        {/* Setup */}
+        <NavGroup label="Setup" isSidebarCollapsed={isCollapsed}>
+          <NavItem to="/entry" icon={Layers} label="Entry" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/login" icon={User} label="ERP Login" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/dashboard-login" icon={User} label="Dashboard Login" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/dashboard" icon={Layers} label="Dashboard" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/onboarding" icon={ClipboardList} label="Onboarding" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/create-project" icon={ClipboardList} label="Create Project" isSidebarCollapsed={isCollapsed} />
+        </NavGroup>
+
+        {/* Farm */}
+        <NavGroup label="Farm" isSidebarCollapsed={isCollapsed}>
           <NavItem to="/tasks-beta" icon={CheckSquare} label="Tasks (Beta)" isSidebarCollapsed={isCollapsed} />
-          {/* Leads already has logic to show warning, which will now render as an alert icon */}
-          <NavItem 
-            to="/leads" 
-            icon={Users} 
-            label="Leads" 
-            isSidebarCollapsed={isCollapsed} 
-            notificationStatus={leadsComplete ? "success" : "warning"} 
+          <NavItem
+            to="/leads"
+            icon={Users}
+            label="Leads"
+            isSidebarCollapsed={isCollapsed}
+            notificationStatus={leadsComplete ? "success" : "warning"}
           />
           <NavItem to="/farmers" icon={UserCheck} label="Farmers" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/blocks" icon={Layers} label="Land Hierarchy" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/land-acquisition" icon={Map} label="Land Acquisition" isSidebarCollapsed={isCollapsed} />
         </NavGroup>
 
-        {/* Group 2: Harvest Management */}
-        <NavGroup label="Harvest Management" isSidebarCollapsed={isCollapsed}>
+        {/* Operations */}
+        <NavGroup label="Operations" isSidebarCollapsed={isCollapsed}>
+          <NavItem to="/cultivation-calendar" icon={Calendar} label="Cultivation Calendar" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/cultivation-master" icon={Sprout} label="Cultivation Master" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/cultivation-plan" icon={Layers} label="Cultivation Plan" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/field-monitoring" icon={Activity} label="Field Monitoring" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/field-visit" icon={Activity} label="Field Visit" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/operations/live-tracking" icon={Activity} label="Live Tracking" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/operations/land-clusters" icon={Map} label="Land Clusters" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/operations/farmer-pipeline" icon={Users} label="Farmer Pipeline" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/operations/collection-planning" icon={Calendar} label="Collection Planning" isSidebarCollapsed={isCollapsed} />
+        </NavGroup>
+
+        {/* Harvest */}
+        <NavGroup label="Harvest" isSidebarCollapsed={isCollapsed}>
           <NavItem to="/harvest-planning" icon={Sprout} label="Harvest Planning" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/harvest-orders" icon={Package} label="Harvest Orders" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/harvest-cards" icon={CreditCard} label="Harvest Cards" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/weighment" icon={Scale} label="Weighment & QC" isSidebarCollapsed={isCollapsed} />
         </NavGroup>
 
-        {/* Group 3: Management */}
-        <NavGroup label="Management" isSidebarCollapsed={isCollapsed}>
+        {/* Inventory */}
+        <NavGroup label="Inventory" isSidebarCollapsed={isCollapsed}>
           <NavItem to="/inventory" icon={Box} label="Inventory" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/inventory-indents" icon={FileText} label="Inventory Indents" isSidebarCollapsed={isCollapsed} />
-          <NavItem to="/admin-ops-indents" icon={FileText} label="Admin Ops Indents" isSidebarCollapsed={isCollapsed} />
-          <NavItem to="/finance-admin-ops-indents" icon={FileText} label="Finance Admin Ops" isSidebarCollapsed={isCollapsed} />
+        </NavGroup>
+
+        {/* Procurement */}
+        <NavGroup label="Procurement" isSidebarCollapsed={isCollapsed}>
           <NavItem to="/purchase-requisition" icon={FileText} label="Purchase Requisition" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/vendor-directory" icon={FileText} label="Vendor Directory" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/ho" icon={FileText} label="HO Module" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/purchase-flow" icon={FileText} label="Purchase Flow" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/grn" icon={ClipboardList} label="GRN Module" isSidebarCollapsed={isCollapsed} />
-          {/* Added notificationStatus="warning" to Logistics */}
-          <NavItem 
-            to="/logistics" 
-            icon={Truck} 
-            label="Logistics Requests" 
-            isSidebarCollapsed={isCollapsed} 
+          <NavItem to="/admin-ops-indents" icon={FileText} label="Admin Ops Indents" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/finance-admin-ops-indents" icon={FileText} label="Finance Admin Ops" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/admin-request" icon={ClipboardCheck} label="Admin Ops Request" isSidebarCollapsed={isCollapsed} />
+        </NavGroup>
+
+        {/* Logistics */}
+        <NavGroup label="Logistics" isSidebarCollapsed={isCollapsed}>
+          <NavItem
+            to="/logistics"
+            icon={Truck}
+            label="Logistics Requests"
+            isSidebarCollapsed={isCollapsed}
             notificationStatus="warning"
           />
           <NavItem to="/vehicle-management" icon={Car} label="Vehicle List" isSidebarCollapsed={isCollapsed} />
-          {/* Added notificationStatus="warning" to Fleet Chart */}
-          <NavItem 
-            to="/fleet-chart" 
-            icon={Map} 
-            label="Fleet Chart" 
-            isSidebarCollapsed={isCollapsed} 
+          <NavItem
+            to="/fleet-chart"
+            icon={Map}
+            label="Fleet Chart"
+            isSidebarCollapsed={isCollapsed}
             notificationStatus="warning"
           />
-          <NavItem to="/admin-request" icon={ClipboardCheck} label="Admin Ops Request" isSidebarCollapsed={isCollapsed} />
-          <NavItem to="/staff-onboarding" icon={UserPlus} label="Staff Onboarding" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/resource-management" icon={Map} label="Resource Management" isSidebarCollapsed={isCollapsed} />
         </NavGroup>
 
-        {/* Group 4: Lease & Asset Management */}
-        <NavGroup label="Lease & Asset Management" isSidebarCollapsed={isCollapsed}>
+        {/* Rentals & Assets */}
+        <NavGroup label="Rentals & Assets" isSidebarCollapsed={isCollapsed}>
           <NavItem to="/rental-rate-card" icon={Tractor} label="Rental Rate Card" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/rental-directory" icon={Tractor} label="Rental Directory" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/assets" icon={Box} label="Assets" isSidebarCollapsed={isCollapsed} />
           <NavItem to="/service-requests" icon={FileText} label="Service Request" isSidebarCollapsed={isCollapsed} />
         </NavGroup>
 
-        {/* Group 5: Operations */}
-        <NavGroup label="Operation" isSidebarCollapsed={isCollapsed}>
-          <NavItem to="/cultivation-calendar" icon={Calendar} label="Cultivation Calendar" isSidebarCollapsed={isCollapsed} />
-          <NavItem to="/cultivation-master" icon={Sprout} label="Cultivation Master" isSidebarCollapsed={isCollapsed} />
-          <NavItem to="/cultivation-plan" icon={Layers} label="Cultivation Plan" isSidebarCollapsed={isCollapsed} />
-          <NavItem to="/field-monitoring" icon={Activity} label="Field Monitoring" isSidebarCollapsed={isCollapsed} />
+        {/* Admin & Settings */}
+        <NavGroup label="Admin & Settings" isSidebarCollapsed={isCollapsed}>
+          <NavItem to="/reports" icon={FileText} label="Reports" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/opex" icon={FileText} label="OPEX" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/settings" icon={Settings} label="Settings" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/hrms" icon={Users} label="HRMS" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/staff-onboarding" icon={UserPlus} label="Staff Onboarding" isSidebarCollapsed={isCollapsed} />
+        </NavGroup>
+
+        {/* Legacy */}
+        <NavGroup label="Legacy" isSidebarCollapsed={isCollapsed}>
+          <NavItem to="/legacy/dashboard" icon={Layers} label="Legacy Dashboard" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/legacy/logistics" icon={Truck} label="Legacy Logistics" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/legacy/vehicle-management" icon={Car} label="Legacy Vehicle Mgmt" isSidebarCollapsed={isCollapsed} />
+          <NavItem to="/legacy/fleet-chart" icon={Map} label="Legacy Fleet Chart" isSidebarCollapsed={isCollapsed} />
+        </NavGroup>
+
+        {/* Tools */}
+        <NavGroup label="Tools" isSidebarCollapsed={isCollapsed}>
+          <NavItem to="/tools/khasra_records" icon={Map} label="Khasra Records" isSidebarCollapsed={isCollapsed} />
         </NavGroup>
 
       </nav>
